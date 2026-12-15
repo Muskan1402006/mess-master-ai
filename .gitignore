@@ -8,3 +8,6 @@ venv/
 .env
 models/*.pt
 test_images/
+mess_master.db
+yolov8n.pt
+*.pt
