@@ -8,24 +8,26 @@ cursor=connection.cursor()
 #create database table
 
 cursor.execute("""
-CREATE TABLE IF NOT EXISTS  DATASETS(
-dataset_id INTEGER PRIMARY KEY AUTOINCREMENT,
-dataset_name TEXT NOT NULL,
-source_url TEXT,
-license TEXT,
-created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-)
-""")
+INSERT INTO DATASETS (dataset_name, source_url, license)
+VALUES (?, ?, ?)
+""", (
+    "Indian Food Dataset Demo",
+    "https://example.com/food-dataset",
+    "To be verified"
+))
 
 # save changes
 connection.commit()
 
-print("DATASETS table created successfully!!!!")
+print("dataset inserted successfully!!!!")
 
-cursor.execute("PRAGMA table_info(DATASETS)")
 
-columns = cursor.fetchall()
 
-for column in columns:
-    print(column)
+cursor.execute("SELECT * FROM DATASETS")
+
+records = cursor.fetchall()
+
+
+for record in records:
+    print(record)
 connection.close()
