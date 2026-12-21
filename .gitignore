@@ -12,4 +12,9 @@ mess_master.db
 yolov8n.pt
 *.pt
 *.pth
+!models/mess_food_classifier_resnet18.pth
+
 outputs/
+!outputs/mess_classifier/
+outputs/mess_classifier/*
+!outputs/mess_classifier/food_classes.json
